@@ -61,7 +61,7 @@ number_guessing_game/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/dheekshathambi-design/number-guessing-game.git
 ```
 
 ### 2. Navigate to the project folder
