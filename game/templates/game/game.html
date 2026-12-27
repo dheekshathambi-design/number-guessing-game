@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <h1>Number Guessing Game</h1>
+        <p>Guess a number between 1 and 100.</p>
+
+        {% if not game_over %}
+            <form method="POST">
+                {% csrf_token %}
+
+                <input
+                    type="number"
+                    name="guess"
+                    placeholder="Enter your guess"
+                    min="1"
+                    max="100"
+                    required
+                >
+
+                <button type="submit">Guess</button>
+            </form>
+        {% else %}
+            <p>Game completed! Click Restart Game to play again.</p>
+        {% endif %}
+
+        <div class="result">
+            {{ result }}
+        </div>
+
+        <p class="attempts">Attempts: {{ attempts }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="restart">Restart Game</button>
+        </form>
+
+    </div>
+
+</body>
+</html>
